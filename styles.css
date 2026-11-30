@@ -443,6 +443,14 @@ dialog.lightbox img { display: block; max-width: 94vw; max-height: 90vh; border-
   transition: transform 0.6s ease, opacity 0.6s ease;
 }
 .coverflow > .cf-item.hidden { display: none !important; }
+/* Wider cards instead of taller ones: on desktop the text sits beside a fixed-width screenshot. */
+.coverflow.wide > .cf-item { width: min(680px, 88vw); }
+@media (min-width: 901px) {
+  .coverflow.wide > .cf-item { width: min(960px, 92vw); }
+  .coverflow.wide > .cf-item.has-visual { display: grid; grid-template-columns: minmax(0, 1fr) 380px; column-gap: 26px; align-items: start; }
+  .coverflow.wide > .cf-item.has-visual > figure.visual { grid-column: 2; grid-row: 1 / span 3; margin: 0; position: sticky; top: 0; }
+  .coverflow.wide > .cf-item.has-visual > :not(figure) { grid-column: 1; }
+}
 .coverflow > .cf-item .case-head h3 { font-size: 1.1rem; margin: 6px 0 0; }
 .coverflow > .cf-item .case-body { grid-template-columns: 1fr; gap: 12px; margin-top: 6px; }
 .coverflow > .cf-item figure.visual { margin: 0; position: static; grid-column: auto; grid-row: auto; }
