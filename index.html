@@ -119,11 +119,13 @@
     </div>
 
     <div class="coverflow" data-cf data-fit data-autoplay aria-roledescription="carousel" aria-label="Agentic work">
-      <article class="card agentic">
+      <article class="card agentic" id="agentic-checkin">
         <span class="tag">Evidence-grounded reporting</span>
         <h3>A reliability check-in skill with human review</h3>
         <figure class="visual"><img src="visuals/agent-skill-flow.svg" alt="Flow of the check-in skill: context intake, approved retrieval, deterministic math, source-linked draft, human review" loading="lazy"><figcaption>Conceptual flow of the check-in skill. This is a diagram, not a screenshot.</figcaption></figure>
         <p>I designed a reliability check-in skill for monthly reviews. It gathers context first, retrieves data through approved connection paths (the Model Context Protocol (MCP) and software development kits (SDKs), the standard ways for AI tools to reach data), calculates metric comparisons in code, and drafts a narrative where every claim links to its source. A reviewer approves each draft before use.</p>
+      
+        <p class="related">Related: <a href="#case-ai-reporting" data-show-card="case-ai-reporting">Delivered work: AI that speeds up reporting &rarr;</a></p>
       </article>
       <article class="card agentic">
         <span class="tag">Investigation workflows</span>
@@ -131,11 +133,13 @@
         <figure class="mini-flow"><img src="visuals/agentic/investigation-workflow.svg" alt="Flow: select environment, scoped evidence, reviewed findings" loading="lazy"></figure>
         <p>I developed log-investigation workflows that collect evidence from the selected environment using scoped queries and Python scripts with defined limits.</p>
       </article>
-      <article class="card agentic">
+      <article class="card agentic" id="agentic-copilot">
         <span class="tag">Team practice</span>
         <h3>Copilot-assisted recurring work</h3>
         <figure class="mini-flow"><img src="visuals/agentic/copilot-recurring-work.svg" alt="Flow: recurring work, Copilot first pass, owner check" loading="lazy"></figure>
         <p>I introduced Copilot-assisted workflows for code review, data analysis and document drafting, cutting manual preparation in recurring work. Owners check the output before they use it. I also explored Copilot Studio for agent use cases.</p>
+      
+        <p class="related">Related: <a href="#case-ai-reporting" data-show-card="case-ai-reporting">Delivered work: AI that speeds up reporting &rarr;</a></p>
       </article>
       <article class="card agentic">
         <span class="tag">Connected workflow</span>
@@ -211,7 +215,7 @@
 
     <p class="catalog-hint">The carousel loops and rotates on its own. Swipe or use the arrows, or pause it.</p>
     <div class="coverflow wide" data-cf data-fit data-autoplay aria-roledescription="carousel" aria-label="Professional work">
-    <article class="case has-visual" data-tracks="data tpm consult">
+    <article class="case has-visual" data-tracks="data tpm consult" id="case-scorecard">
       <div class="case-head"><span class="tag">Executive reporting</span><h3>A monthly reliability scorecard that leadership trusts</h3></div>
       <figure class="visual"><img width="1324" height="675" src="visuals/cards/04-executive-scorecard.png" alt="Executive reporting: illustrative diagram" loading="lazy"></figure>
       <dl class="case-body">
@@ -220,7 +224,9 @@
         <div><dt>How it works</dt><dd>Every KPI has a named definition and an owner. A generated first draft is produced, and a person validates it before review.</dd></div>
         <div class="impact"><dt>Impact</dt><dd><strong>Monthly review prep dropped from about a day to 1–2 hours.</strong></dd></div>
       </dl>
-    </article>
+    
+        <p class="related">Related: <a href="#agentic-checkin" data-show-card="agentic-checkin">Agentic: the check-in skill for the monthly review &rarr;</a></p>
+      </article>
 
     <article class="case has-visual stacked" data-tracks="data ai consult">
       <div class="case-head"><span class="tag">Metric definitions</span><h3>One definition, many stakeholders</h3></div>
@@ -277,7 +283,7 @@
       </dl>
     </article>
 
-    <article class="case has-visual stacked" data-tracks="ai">
+    <article class="case has-visual stacked" data-tracks="ai" id="case-ai-reporting">
       <div class="case-head"><span class="tag">Applied AI</span><h3>AI that speeds up reporting without replacing judgment</h3></div>
       <figure class="visual"><img width="1825" height="600" src="visuals/cards/10-practical-ai.png" alt="Applied AI: illustrative diagram" loading="lazy"></figure>
       <dl class="case-body">
@@ -286,7 +292,9 @@
         <div><dt>How it works</dt><dd>Narrative generation now runs ahead of time, so users stop waiting on model calls, and each narrative is saved per data snapshot. A person checks every number and narrative before release.</dd></div>
         <div class="impact"><dt>Impact</dt><dd><strong>Narratives are generated ahead of time, cached per snapshot, and reviewed before release.</strong></dd></div>
       </dl>
-    </article>
+    
+        <p class="related">Related: <a href="#agentic-checkin" data-show-card="agentic-checkin">Agentic: the check-in skill that drafts this monthly review &rarr;</a></p>
+      </article>
 
     <article class="case" data-tracks="tpm ai">
       <div class="case-head"><span class="tag">Access and security</span><h3>Least privilege on the products I own</h3></div>

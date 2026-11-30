@@ -81,6 +81,23 @@
 })();
 
 
+// Related-card links: jump to the linked card and bring it forward in its carousel.
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[data-show-card]');
+  if (!a) return;
+  const target = document.getElementById(a.dataset.showCard);
+  if (!target) return;
+  e.preventDefault();
+  const section = target.closest('section');
+  if (target.classList.contains('hidden')) {
+    const all = document.querySelector('.filter[data-filter="all"]');
+    if (all) all.click();
+  }
+  if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // A synthetic click makes the carousel bring this card to the front.
+  setTimeout(() => target.click(), 350);
+});
+
 // Track filter for Professional work; also narrows Projects when a filter has matching projects.
 (function () {
   const buttons = Array.from(document.querySelectorAll('.filter'));
