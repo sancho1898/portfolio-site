@@ -369,16 +369,11 @@ main { padding-top: var(--header-h); }
 .case.has-visual > dl,
 .case.has-visual > ul { grid-column: 1; }
 .case.has-visual > figure.visual { grid-column: 2; grid-row: 1 / -1; margin: 0; position: sticky; top: 90px; }
-.case.has-visual > figure.visual img { cursor: zoom-in; }
-.case.has-visual > figure.visual img:hover { border-color: var(--accent); }
 @media (max-width: 900px) {
   .case.has-visual { display: block; }
   .case.has-visual > figure.visual { margin: 16px 0; position: static; }
 }
 
-dialog.lightbox { border: none; padding: 0; background: transparent; max-width: 95vw; max-height: 95vh; }
-dialog.lightbox::backdrop { background: rgba(0, 0, 0, 0.8); }
-dialog.lightbox img { display: block; max-width: 94vw; max-height: 90vh; border-radius: 10px; background: #fff; cursor: zoom-out; }
 
 .skills-list { border-top: 1px solid var(--line); }
 .skill-row {
@@ -450,10 +445,14 @@ dialog.lightbox img { display: block; max-width: 94vw; max-height: 90vh; border-
   .coverflow.wide > .cf-item.has-visual { display: grid; grid-template-columns: minmax(0, 1fr) 380px; column-gap: 26px; align-items: start; }
   .coverflow.wide > .cf-item.has-visual > figure.visual { grid-column: 2; grid-row: 1 / span 3; margin: 0; position: sticky; top: 0; }
   .coverflow.wide > .cf-item.has-visual > :not(figure) { grid-column: 1; }
+  /* Wide slide crops sit full width above the text, so they are not squeezed into the side column. */
+  .coverflow.wide > .cf-item.has-visual.stacked { display: flex; }
 }
 .coverflow > .cf-item .case-head h3 { font-size: 1.1rem; margin: 6px 0 0; }
 .coverflow > .cf-item .case-body { grid-template-columns: 1fr; gap: 12px; margin-top: 6px; }
-.coverflow > .cf-item figure.visual { margin: 0; position: static; grid-column: auto; grid-row: auto; }
+.coverflow > .cf-item figure.visual { margin: 0; position: static; grid-column: auto; grid-row: auto; width: 100%; align-self: stretch; }
+/* A phone-shaped screenshot is kept narrow so it does not run to several hundred pixels tall. */
+.coverflow > .cf-item figure.phone-shot { width: 280px; max-width: 100%; margin: 0 auto; }
 .coverflow > .cf-item figure.visual img { display: block; width: 100%; height: auto; }
 .cf-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 12px; }
 .cf-nav[hidden] { display: none; }
@@ -605,18 +604,6 @@ dialog.lightbox img { display: block; max-width: 94vw; max-height: 90vh; border-
 @media (prefers-reduced-motion: reduce) {
   .cp-walker .cp-body, .cp-walker .leg, .cp-walker .arm, .cp-stop.pop .cp-dot { animation: none !important; }
 }
-
-/* Enlarge-on-click for diagrams and photos */
-.zoomable { cursor: zoom-in; }
-.zoomable:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-dialog.lightbox { overflow: visible; }
-dialog.lightbox img.is-vector { width: min(94vw, 1100px); height: auto; padding: 14px; box-sizing: border-box; }
-.lightbox-caption { margin: 10px auto 0; max-width: 90vw; color: #ffffff; text-align: center; font-size: 0.9rem; }
-.lightbox-close {
-  position: fixed; top: 14px; right: 18px; width: 44px; height: 44px; border-radius: 50%; border: none;
-  background: rgba(255, 255, 255, 0.92); color: #23313f; font-size: 1.8rem; line-height: 1; cursor: pointer;
-}
-.lightbox-close:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
 
 /* Accessibility: skip link, transparent outline buttons, focus outline on main target */
 .skip-link {

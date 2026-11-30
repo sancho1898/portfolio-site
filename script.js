@@ -138,51 +138,6 @@
   });
 })();
 
-// Click (or press Enter on) any diagram or photo to view it enlarged.
-(function () {
-  const SELECTOR = '.visual img, .project-flow img, .mini-flow img, .about-photo, .loop-pop img';
-  const dlg = document.createElement('dialog');
-  dlg.className = 'lightbox';
-  dlg.setAttribute('aria-label', 'Enlarged image');
-  dlg.innerHTML = '<button type="button" class="lightbox-close" aria-label="Close enlarged image">&times;</button>' +
-    '<img alt=""><p class="lightbox-caption"></p>';
-  document.body.appendChild(dlg);
-  const big = dlg.querySelector('img');
-  const cap = dlg.querySelector('.lightbox-caption');
-
-  function open(img) {
-    big.src = img.currentSrc || img.src;
-    big.alt = img.alt;
-    big.classList.toggle('is-vector', /\.svg(\?|$)/i.test(big.src));
-    cap.textContent = img.alt;
-    dlg.showModal();
-  }
-  // In a carousel, a card that is not in focus is brought forward first instead.
-  const sideCard = img => {
-    const card = img.closest('.cf-item');
-    return card && card.getAttribute('aria-hidden') === 'true';
-  };
-
-  document.querySelectorAll(SELECTOR).forEach(img => {
-    img.classList.add('zoomable');
-    img.setAttribute('tabindex', '0');
-    img.setAttribute('role', 'button');
-    img.setAttribute('aria-label', 'Enlarge image: ' + (img.alt || 'image'));
-  });
-  // Capture phase: decide before the carousel's own click handler brings a side card forward.
-  document.addEventListener('click', e => {
-    const img = e.target.closest && e.target.closest(SELECTOR);
-    if (img && !sideCard(img)) open(img);
-  }, true);
-  document.addEventListener('keydown', e => {
-    if (e.key !== 'Enter' && e.key !== ' ') return;
-    const img = e.target.closest && e.target.closest(SELECTOR);
-    if (!img) return;
-    e.preventDefault();
-    open(img);
-  });
-  dlg.addEventListener('click', () => dlg.close());
-})();
 
 // Carousels: centre card in focus, loops forever, auto-rotates, swipe or arrows.
 (function () {
