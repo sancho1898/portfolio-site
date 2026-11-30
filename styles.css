@@ -279,27 +279,17 @@ main { padding-top: var(--header-h); }
 .intro-band h2 { color: var(--accent-ink); margin: 0 0 10px; font-size: clamp(1.5rem, 3vw, 2rem); }
 .intro-band p { margin: 0 auto; max-width: 680px; opacity: 0.92; }
 
-/* ---------- Flip-card certifications ---------- */
-.cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-.cert-flip { perspective: 1000px; height: 230px; cursor: pointer; }
-.cert-inner {
-  position: relative; width: 100%; height: 100%;
-  transition: transform .6s ease; transform-style: preserve-3d;
+/* ---------- Certifications: static cards, validation link always visible ---------- */
+.cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+.cert-card {
+  display: flex; flex-direction: column; gap: 8px; padding: 22px;
+  background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+  border-radius: var(--radius); box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 8%, transparent);
 }
-.cert-flip:hover .cert-inner, .cert-flip.flipped .cert-inner { transform: rotateY(180deg); }
-.cert-front, .cert-back {
-  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg);
-  padding: 22px; display: flex; flex-direction: column; justify-content: center; gap: 8px;
-  box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 8%, transparent);
-}
-.cert-front i { font-size: 2.2rem; color: var(--accent); }
-.cert-front h3, .cert-back h3 { margin: 0; font-size: 1.02rem; }
-.cert-back { transform: rotateY(180deg); background: var(--alt); align-items: flex-start; }
-.flip-hint { font-size: 0.8rem; color: var(--muted); margin-top: auto; }
-.btn.small { padding: 8px 16px; font-size: 0.9rem; margin-top: 6px; }
-@media (max-width: 1020px) { .cert-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 640px) { .cert-grid { grid-template-columns: 1fr; } .cert-flip { height: 200px; } }
+.cert-card i { font-size: 2.2rem; color: var(--accent); }
+.cert-card h3 { margin: 0; font-size: 1.02rem; }
+.cert-card .btn.small { align-self: flex-start; margin-top: auto; padding: 8px 16px; font-size: 0.9rem; }
+@media (max-width: 640px) { .cert-grid { grid-template-columns: 1fr; } }
 
 /* ---------- Round 3: photo, logos, case format, filters ---------- */
 .about-avatar { background: none; box-shadow: none; padding: 0; }
@@ -354,10 +344,6 @@ main { padding-top: var(--header-h); }
 }
 .org-logo[src$=".svg"] { width: 26px; height: 26px; color: var(--ink); }
 
-/* Certifications: four cards */
-.cert-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-@media (max-width: 1020px) { .cert-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 640px) { .cert-grid { grid-template-columns: 1fr; } }
 
 /* Copy email button */
 #copy-email.copied { background: var(--accent); color: var(--accent-ink); }
@@ -461,7 +447,6 @@ dialog.lightbox img { display: block; max-width: 94vw; max-height: 90vh; border-
 .coverflow > .cf-item .case-body { grid-template-columns: 1fr; gap: 12px; margin-top: 6px; }
 .coverflow > .cf-item figure.visual { margin: 0; position: static; grid-column: auto; grid-row: auto; }
 .coverflow > .cf-item figure.visual img { display: block; width: 100%; height: auto; }
-.coverflow > .cert-flip { overflow: visible; }
 .cf-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 12px; }
 .cf-nav[hidden] { display: none; }
 .cf-nav button {

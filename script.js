@@ -80,15 +80,6 @@
   sections.forEach(s => observer.observe(s));
 })();
 
-// Tap to flip certification cards on touch screens (links inside keep working).
-(function () {
-  document.querySelectorAll('.cert-flip').forEach(card => {
-    card.addEventListener('click', e => {
-      if (e.target.closest('a')) return;
-      card.classList.toggle('flipped');
-    });
-  });
-})();
 
 // Track filter for Professional work; also narrows Projects when a filter has matching projects.
 (function () {
@@ -231,10 +222,10 @@
     function fit() {
       if (!cf.hasAttribute('data-fit')) return;
       let max = 0;
+      // Each card keeps its own natural height, so short cards do not sit in empty space.
       list().forEach(el => {
         el.style.height = 'auto';
         max = Math.max(max, el.offsetHeight);
-        el.style.height = '';
       });
       if (max) cf.style.setProperty('--cf-h', (max + 40) + 'px');
     }
