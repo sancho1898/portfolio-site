@@ -227,7 +227,20 @@
 
     const list = () => items.filter(el => !el.classList.contains('hidden'));
 
+    // data-fit carousels grow to the tallest visible card, so no card needs its own scrollbar.
+    function fit() {
+      if (!cf.hasAttribute('data-fit')) return;
+      let max = 0;
+      list().forEach(el => {
+        el.style.height = 'auto';
+        max = Math.max(max, el.offsetHeight);
+        el.style.height = '';
+      });
+      if (max) cf.style.setProperty('--cf-h', (max + 40) + 'px');
+    }
+
     function layout() {
+      fit();
       const L = list();
       const n = L.length;
       nav.hidden = n < 2;
@@ -318,6 +331,7 @@
     }
 
     window.addEventListener('resize', layout);
+    window.addEventListener('load', layout);
     layout();
     start();
   }
