@@ -323,6 +323,8 @@
 
     window.addEventListener('resize', layout);
     window.addEventListener('load', layout);
+    // Lazy-loaded images change card heights once they arrive, so measure again.
+    items.forEach(el => el.querySelectorAll('img').forEach(img => img.addEventListener('load', layout)));
     layout();
     start();
   }
