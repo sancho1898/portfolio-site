@@ -440,6 +440,8 @@ main { padding-top: var(--header-h); }
 .coverflow > .cf-item.hidden { display: none !important; }
 .related { margin: 12px 0 0; font-size: 0.92rem; color: var(--muted); }
 .related a { color: var(--accent); font-weight: 600; }
+.project-skills { margin-top: 14px; }
+.project-skills li { font-size: 0.82rem; padding: 4px 10px; }
 /* Wider cards instead of taller ones: on desktop the text sits beside a fixed-width screenshot. */
 .coverflow.wide > .cf-item { width: min(680px, 88vw); }
 @media (min-width: 901px) {
