@@ -440,8 +440,22 @@ main { padding-top: var(--header-h); }
 .coverflow > .cf-item.hidden { display: none !important; }
 .related { margin: 12px 0 0; font-size: 0.92rem; color: var(--muted); }
 .related a { color: var(--accent); font-weight: 600; }
-.project-skills { margin-top: 14px; }
-.project-skills li { font-size: 0.82rem; padding: 4px 10px; }
+/* Skill chips on cards: clickable filters. */
+.skill-tags { margin-top: 14px; }
+.skill-tags li { background: none; border: 0; padding: 0; }
+.skill-chip {
+  font: inherit; font-size: 0.82rem; color: inherit; cursor: pointer;
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--alt); border: 1px solid var(--line);
+}
+.skill-chip:hover { border-color: var(--accent); }
+.skill-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.skill-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.skill-note { margin: 0 0 16px; font-size: 0.92rem; color: var(--muted); }
+.skill-clear {
+  font: inherit; font-weight: 600; color: var(--accent); cursor: pointer;
+  background: none; border: 0; padding: 0; text-decoration: underline;
+}
 /* Wider cards instead of taller ones: on desktop the text sits beside a fixed-width screenshot. */
 .coverflow.wide > .cf-item { width: min(680px, 88vw); }
 @media (min-width: 901px) {

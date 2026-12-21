@@ -90,6 +90,7 @@ document.addEventListener('click', e => {
   e.preventDefault();
   const section = target.closest('section');
   if (target.classList.contains('hidden')) {
+    document.dispatchEvent(new CustomEvent('clear-skill'));
     const all = document.querySelector('.filter[data-filter="all"]');
     if (all) all.click();
   }
@@ -98,28 +99,52 @@ document.addEventListener('click', e => {
   setTimeout(() => target.click(), 350);
 });
 
-// Track filter for Professional work; also narrows Projects when a filter has matching projects.
+// Card filters. The track buttons (Professional work) and the skill chips combine: a card shows only if it passes both.
 (function () {
-  const buttons = Array.from(document.querySelectorAll('.filter'));
+  const trackButtons = Array.from(document.querySelectorAll('.filter'));
   const cases = Array.from(document.querySelectorAll('#work .case'));
   const projects = Array.from(document.querySelectorAll('#projects .project'));
+  const agentic = Array.from(document.querySelectorAll('#agentic .card.agentic'));
+  const chips = Array.from(document.querySelectorAll('.skill-chip'));
   const note = document.getElementById('filter-note');
-  if (buttons.length === 0) return;
-
   const tracksOf = el => (el.dataset.tracks || '').split(' ');
+  const skillsOf = el => Array.from(el.querySelectorAll('.skill-chip')).map(b => b.dataset.skill);
 
-  buttons.forEach(btn => btn.addEventListener('click', () => {
-    const f = btn.dataset.filter;
-    buttons.forEach(b => {
-      const on = b === btn;
+  let track = 'all';
+  let skill = null;
+
+  // One line per section: which skill is active, and a way to clear it.
+  const sections = [
+    { id: 'agentic', cards: agentic, one: 'card', many: 'cards' },
+    { id: 'work', cards: cases, one: 'case study', many: 'case studies' },
+    { id: 'projects', cards: projects, one: 'project', many: 'projects' }
+  ].filter(s => s.cards.length && document.querySelector('#' + s.id + ' [data-cf]'));
+
+  sections.forEach(s => {
+    const cf = document.querySelector('#' + s.id + ' [data-cf]');
+    const bar = document.createElement('p');
+    bar.className = 'skill-note';
+    bar.hidden = true;
+    bar.innerHTML = '<span class="skill-note-text" aria-live="polite"></span> <button type="button" class="skill-clear">Show all</button>';
+    bar.querySelector('.skill-clear').addEventListener('click', () => setSkill(null));
+    cf.parentNode.insertBefore(bar, cf);
+    s.bar = bar;
+  });
+
+  function apply() {
+    const matches = projects.filter(p => tracksOf(p).includes(track));
+    const narrow = track !== 'all' && matches.length > 0;
+    const passSkill = el => skill === null || skillsOf(el).includes(skill);
+
+    cases.forEach(c => c.classList.toggle('hidden', !((track === 'all' || tracksOf(c).includes(track)) && passSkill(c))));
+    projects.forEach(p => p.classList.toggle('hidden', (narrow && !matches.includes(p)) || !passSkill(p)));
+    agentic.forEach(a => a.classList.toggle('hidden', !passSkill(a)));
+
+    trackButtons.forEach(b => {
+      const on = b.dataset.filter === track;
       b.classList.toggle('active', on);
       b.setAttribute('aria-pressed', String(on));
     });
-    cases.forEach(c => c.classList.toggle('hidden', f !== 'all' && !tracksOf(c).includes(f)));
-
-    const matches = projects.filter(p => tracksOf(p).includes(f));
-    const narrow = f !== 'all' && matches.length > 0;
-    projects.forEach(p => p.classList.toggle('hidden', narrow && !matches.includes(p)));
     if (note) {
       note.hidden = !narrow;
       // Name each related project by its tag (e.g. "client consulting engagement").
@@ -134,7 +159,36 @@ document.addEventListener('click', e => {
         ? 'Also related, in <a href="#projects">Projects and Publication</a> below: ' + list + '.'
         : '';
     }
-  }));
+
+    sections.forEach(s => {
+      s.bar.hidden = skill === null;
+      if (skill === null) return;
+      const shown = s.cards.filter(c => !c.classList.contains('hidden')).length;
+      const noun = s.cards.length === 1 ? s.one : s.many;
+      s.bar.querySelector('.skill-note-text').textContent = shown
+        ? `Showing ${shown} of ${s.cards.length} ${noun} that use "${skill}".`
+        : `No ${noun} here use "${skill}".`;
+    });
+
+    chips.forEach(b => {
+      const on = b.dataset.skill === skill;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    // Carousels re-measure and reposition their visible cards.
+    window.dispatchEvent(new Event('resize'));
+  }
+
+  function setSkill(s) { skill = s; apply(); }
+
+  chips.forEach(b => {
+    b.dataset.skill = b.textContent.trim();
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => setSkill(skill === b.dataset.skill ? null : b.dataset.skill));
+  });
+  trackButtons.forEach(btn => btn.addEventListener('click', () => { track = btn.dataset.filter; apply(); }));
+  // Related-card links clear the skill filter when they need to reveal a hidden card.
+  document.addEventListener('clear-skill', () => setSkill(null));
 })();
 
 // Copy email button.
@@ -199,7 +253,8 @@ document.addEventListener('click', e => {
         el.style.height = 'auto';
         max = Math.max(max, el.offsetHeight);
       });
-      if (max) cf.style.setProperty('--cf-h', (max + 40) + 'px');
+      // With no visible cards (e.g. a skill filter with no matches), collapse the frame.
+      cf.style.setProperty('--cf-h', max ? (max + 40) + 'px' : '0px');
     }
 
     function layout() {
