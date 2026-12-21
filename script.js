@@ -137,11 +137,12 @@ document.addEventListener('click', e => {
   }));
 })();
 
-// Skills: explore the work by skill. Every skill listed on a card becomes a chip here;
-// choosing one lists the pieces of work that use it, grouped by section.
+// Skills: choose a skill to see the work that uses it. Skills already listed in the groups become
+// buttons; skills that appear only on cards are added as one extra row.
 (function () {
-  const host = document.getElementById('skill-explore');
-  if (!host) return;
+  const results = document.getElementById('skill-results');
+  const list = document.querySelector('#skills .skills-list');
+  if (!results || !list) return;
 
   const groups = [
     { label: 'Agentic work', sel: '#agentic .card.agentic' },
@@ -168,32 +169,44 @@ document.addEventListener('click', e => {
     return n;
   };
 
-  const names = Array.from(index.keys()).sort((a, b) => a.localeCompare(b));
-  host.appendChild(make('h3', 'skill-explore-title', 'Explore by skill'));
-  host.appendChild(make('p', 'skill-explore-hint', 'Choose a skill to see the work that uses it.'));
-
-  const list = make('ul', 'chips skill-explore-list');
+  let current = null;
   const chipOf = new Map();
-  names.forEach(name => {
-    const li = make('li');
+
+  function makeChip(li, name) {
+    li.classList.add('is-link');
     const btn = make('button', 'skill-chip');
     btn.type = 'button';
+    btn.dataset.skill = name;
     btn.setAttribute('aria-pressed', 'false');
     btn.append(name + ' ', make('span', 'skill-count', String(index.get(name).length)));
-    btn.addEventListener('click', () => choose(btn.dataset.skill === current ? null : name));
-    btn.dataset.skill = name;
+    btn.addEventListener('click', () => choose(current === name ? null : name));
+    li.replaceChildren(btn);
     chipOf.set(name, btn);
-    li.appendChild(btn);
-    list.appendChild(li);
-  });
-  // Results sit above the chip list so they show without scrolling past every skill.
-  const results = make('div', 'skill-results');
-  results.setAttribute('aria-live', 'polite');
-  results.hidden = true;
-  host.appendChild(results);
-  host.appendChild(list);
+  }
 
-  let current = null;
+  // 1. Skills already in the groups become buttons when a card uses them.
+  list.querySelectorAll('.chips li').forEach(li => {
+    const name = li.textContent.trim();
+    if (index.has(name)) makeChip(li, name);
+  });
+
+  // 2. Card-only skills get one extra row at the end of the section.
+  const extra = Array.from(index.keys()).filter(n => !chipOf.has(n)).sort((x, y) => x.localeCompare(y));
+  if (extra.length) {
+    const row = make('div', 'skill-row');
+    const label = make('div', 'skill-label');
+    const icon = make('i');
+    icon.className = 'bx bx-briefcase';
+    label.append(icon, make('h3', '', 'Applied in my work'));
+    const ul = make('ul', 'chips');
+    extra.forEach(name => {
+      const li = make('li');
+      ul.appendChild(li);
+      makeChip(li, name);
+    });
+    row.append(label, ul);
+    list.appendChild(row);
+  }
 
   function choose(name) {
     current = name;
@@ -229,13 +242,13 @@ document.addEventListener('click', e => {
       items.forEach(entry => {
         const li = make('li');
         const a = make('a', 'skill-hit');
-        a.href = '#' + (entry.el.closest('section') || {}).id;
+        a.href = '#' + entry.el.closest('section').id;
         a.append(make('span', 'skill-hit-title', (entry.el.querySelector('h3') || {}).textContent || ''));
         const tag = entry.el.querySelector('.tag');
         if (tag) a.append(make('span', 'skill-hit-tag', tag.textContent.split('·')[0].trim()));
         a.addEventListener('click', ev => {
           ev.preventDefault();
-          // Bring the card forward in its carousel, clearing the track filter first so it is visible.
+          // Clear the track filter first so the card is visible, then bring it forward in its carousel.
           const all = document.querySelector('.filter[data-filter="all"]');
           if (all) all.click();
           entry.el.closest('section').scrollIntoView({ behavior: 'smooth', block: 'start' });

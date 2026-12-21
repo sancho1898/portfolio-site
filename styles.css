@@ -443,28 +443,25 @@ main { padding-top: var(--header-h); }
 /* Skills on cards: plain list, styled like the Skills chips. */
 .skill-tags { margin-top: 14px; }
 
-/* Skills section: explore by skill. */
-.skill-explore { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); }
-.skill-explore-title { margin: 0 0 6px; font-size: 1.25rem; }
-.skill-explore-hint { margin: 0 0 16px; color: var(--muted); font-size: 0.95rem; }
-.skill-explore-list li { background: none; border: 0; padding: 0; }
-.skill-explore-list .skill-chip {
-  font: inherit; font-size: 0.86rem; color: inherit; cursor: pointer;
-  padding: 5px 11px; border-radius: 999px;
+/* Skills section: skills that have work behind them are buttons. */
+.skill-row .chips li.is-link { background: none; border: 0; padding: 0; }
+.skill-chip {
+  font: inherit; font-size: 0.92rem; color: inherit; cursor: pointer;
+  padding: 7px 14px; border-radius: 999px;
   background: var(--alt); border: 1px solid var(--line);
   display: inline-flex; align-items: center; gap: 6px;
 }
-.skill-explore-list .skill-chip:hover { border-color: var(--accent); }
-.skill-explore-list .skill-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.skill-explore-list .skill-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.skill-chip:hover { border-color: var(--accent); }
+.skill-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.skill-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 .skill-count {
   font-size: 0.74rem; min-width: 1.4em; padding: 0 5px; border-radius: 999px;
   background: rgba(0,0,0,0.08); text-align: center;
 }
-.skill-explore-list .skill-chip[aria-pressed="true"] .skill-count { background: rgba(255,255,255,0.25); }
+.skill-chip[aria-pressed="true"] .skill-count { background: rgba(255,255,255,0.25); }
 
 .skill-results {
-  margin-top: 22px; padding: 20px 22px; border-radius: 14px;
+  margin: 0 0 32px; padding: 20px 22px; border-radius: 14px;
   background: var(--bg); border: 1px solid var(--line);
 }
 .skill-results[hidden] { display: none; }
