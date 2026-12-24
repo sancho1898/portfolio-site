@@ -280,15 +280,20 @@ main { padding-top: var(--header-h); }
 .intro-band p { margin: 0 auto; max-width: 680px; opacity: 0.92; }
 
 /* ---------- Certifications: static cards, validation link always visible ---------- */
-.cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-.cert-card {
-  display: flex; flex-direction: column; gap: 8px; padding: 22px;
-  background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
-  border-radius: var(--radius); box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 8%, transparent);
-}
-.cert-card i { font-size: 2.2rem; color: var(--accent); }
-.cert-card h3 { margin: 0; font-size: 1.02rem; }
-.cert-card .btn.small { align-self: flex-start; margin-top: auto; padding: 8px 16px; font-size: 0.9rem; }
+.cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.cert-card { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px; background: var(--card, #fff); border: 1px solid rgba(0,0,0,0.08); border-left: 4px solid var(--accent); border-radius: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
+.cert-top { display: flex; align-items: center; gap: 12px; }
+.cert-top i { font-size: 1.9rem; color: var(--accent); flex: none; }
+.cert-top div { display: flex; flex-direction: column; line-height: 1.25; }
+.cert-issuer { font-weight: 600; font-size: 0.92rem; color: var(--accent); }
+.cert-date { font-size: 0.85rem; opacity: 0.7; }
+.cert-card h3 { margin: 4px 0 0; font-size: 1.08rem; line-height: 1.35; }
+.cert-desc { margin: 0; font-size: 0.93rem; opacity: 0.8; line-height: 1.45; }
+.cert-link { font-weight: 600; font-size: 0.92rem; color: var(--accent); text-decoration: none; }
+.cert-link:hover { text-decoration: underline; }
+.cert-links { margin-top: auto; font-size: 0.92rem; }
+.cert-card > .cert-link { margin-top: auto; display: inline-flex; align-items: center; gap: 4px; }
+@media (max-width: 960px) { .cert-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) { .cert-grid { grid-template-columns: 1fr; } }
 
 /* ---------- Round 3: photo, logos, case format, filters ---------- */
